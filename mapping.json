@@ -1,0 +1,358 @@
+{
+  "schema": "eventforge.mapping/1",
+  "note": "Clean-room LHFX v0.1 DRAFT for Surviving Mars: Pioneer (Steam appid 3558730, Unity Mono, BepInEx 5.4.23.2). No TrueGear mod exists for this game (not in catalogue): original first-pass design from EventForge's event extraction of the game's own Assembly-CSharp.dll + MarsPioneer.Runtime.dll (mono-dump). VR colony sim: player damage, damage cue, held death, entity damage, drone explode, rover enter/exit, extractor hit. Omitted: building/drone management, contracts, UI.",
+  "rules": [
+    {
+      "on": "Entities.Player.Components.HealthComponent.TakeDamage",
+      "when": "",
+      "cooldown_ms": 100,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerPlayerDamage",
+          "name": "Player damage",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 9,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "damage"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.75"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 220,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Audio.SoundModels.Player.ProtagonistPlayerSoundModel.OnDamageTaken",
+      "when": "",
+      "cooldown_ms": 150,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerDamageCue",
+          "name": "Damage cue",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 6,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "damage"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.55"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 180,
+              "sustain_level": 0.15,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Entities.Player.PlayerModelBase.Kill",
+      "when": "",
+      "cooldown_ms": 1000,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerDeath",
+          "name": "Player death",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 10,
+          "target_bus": "PLAYER_VITALS",
+          "tags": [
+            "death"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.60"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 10,
+              "decay_ms": 700,
+              "sustain_level": 0.25,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Entities.Components.EntityHealthComponent.TakeDamage",
+      "when": "",
+      "cooldown_ms": 120,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerEntityDamage",
+          "name": "Structure / entity damage",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 6,
+          "target_bus": "CRITICAL_IMPACT",
+          "tags": [
+            "damage"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.45"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 180,
+              "sustain_level": 0.15,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Entities.Drones.AutoDroneView.Explode",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerDroneExplode",
+          "name": "Drone explodes",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 7,
+          "target_bus": "ENVIRONMENT",
+          "tags": [
+            "impact"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.50"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 0,
+              "decay_ms": 300,
+              "sustain_level": 0.2,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "both",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Entities.Vehicles.MiniRover.MiniRoverExteriorControl.EnterVehicle",
+      "when": "",
+      "cooldown_ms": 250,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerEnterRover",
+          "name": "Enter rover",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 4,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "vehicle"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.20"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 150,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Entities.Player.ProtagonistPlayerModel.ExitVehicle",
+      "when": "",
+      "cooldown_ms": 250,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerExitRover",
+          "name": "Exit rover",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 3,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "vehicle"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.15"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 120,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "on": "Audio.SoundModels.Player.ExtractorSoundModel.OnHasHit",
+      "when": "",
+      "cooldown_ms": 300,
+      "lhfx": {
+        "lhfx_version": "1.1",
+        "metadata": {
+          "id": "SMarsPioneerExtractorHit",
+          "name": "Extractor hits resource",
+          "author": "eventforge",
+          "version": "0.1.0",
+          "priority": 4,
+          "target_bus": "UI_FEEDBACK",
+          "tags": [
+            "economy"
+          ]
+        },
+        "spatial": {
+          "mode": "tcs_global",
+          "spread_radius": 0.5,
+          "attenuation_curve": "linear"
+        },
+        "telemetry_bindings": {
+          "intensity": "0.25"
+        },
+        "layers": [
+          {
+            "id": "body",
+            "modality": "vibro",
+            "zone_hint": "Torso",
+            "envelope": {
+              "attack_ms": 5,
+              "decay_ms": 140,
+              "sustain_level": 0.1,
+              "release_ms": 0
+            },
+            "parameters": {
+              "fill": "front",
+              "gain": "intensity"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

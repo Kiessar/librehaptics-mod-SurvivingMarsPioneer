@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-SurvivingMarsPioneer",
+  "name": "Surviving Mars: Pioneer",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for Surviving Mars: Pioneer (Steam appid 3558730, Unity Mono). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 8 hooks, 8 LHFX rules, 8 effect tags: Player damage, Damage cue, Player death, Structure / entity damage, Drone explodes, Enter rover, Exit rover, Extractor hits resource",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 3558730,
+      "steamFolderName": "Surviving Mars Pioneer",
+      "executableNames": [
+        "SurvivingMarsPioneer.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/Surviving Mars Pioneer"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-SurvivingMarsPioneer/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 5 (Mono) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 8 hooks, 8 LHFX rules. Requires BepInEx 5.4.x x64 already installed in the game folder; the zip carries only SurvivingMarsPioneerEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.surviving_mars_pioneer.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "SurvivingMarsPioneerEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "SurvivingMarsPioneerEventTap-0.1.0-beta.zip",
+            "assetPattern": "SurvivingMarsPioneerEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-SurvivingMarsPioneer/releases/download/v0.1.0-beta/SurvivingMarsPioneerEventTap-0.1.0-beta.zip",
+            "sha256": "8e2aa81b2c0324a8c3d2459301f5ca43360da9ca65e3982d7b9c722ff3cdedd5",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "SurvivingMarsPioneerEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/SurvivingMarsPioneerEventTap"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+ "out_dir": ".",
+ "name": "SurvivingMarsPioneerEventTap",
+ "guid": "dev.chris.eventforge.surviving_mars_pioneer",
+ "variant": "LhNative",
+ "game": "surviving_mars_pioneer",
+ "unity": "mono",
+ "active_game": "pc-SurvivingMarsPioneer",
+ "managed_dir": "$(GameDir)/SurvivingMarsPioneer_Data/Managed",
+ "events": [
+  {
+   "index": 0,
+   "id": "Entities.Components.EntityHealthComponent.TakeDamage",
+   "category": "damage",
+   "score": 0.99
+  },
+  {
+   "index": 1,
+   "id": "Entities.Player.Components.HealthComponent.TakeDamage",
+   "category": "damage",
+   "score": 0.99
+  },
+  {
+   "index": 2,
+   "id": "Audio.SoundModels.Player.ProtagonistPlayerSoundModel.OnDamageTaken",
+   "category": "damage",
+   "score": 0.77
+  },
+  {
+   "index": 3,
+   "id": "Entities.Drones.AutoDroneView.Explode",
+   "category": "impact",
+   "score": 0.75
+  },
+  {
+   "index": 4,
+   "id": "Entities.Player.PlayerModelBase.Kill",
+   "category": "death",
+   "score": 0.7
+  },
+  {
+   "index": 5,
+   "id": "Audio.SoundModels.Player.ExtractorSoundModel.OnHasHit",
+   "category": "damage",
+   "score": 0.69
+  },
+  {
+   "index": 6,
+   "id": "Entities.Player.ProtagonistPlayerModel.ExitVehicle",
+   "category": "impact",
+   "score": 0.51
+  },
+  {
+   "index": 7,
+   "id": "Entities.Vehicles.MiniRover.MiniRoverExteriorControl.EnterVehicle",
+   "category": "impact",
+   "score": 0.45
+  }
+ ],
+ "player": null,
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build SurvivingMarsPioneerEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/SurvivingMarsPioneerEventTap.dll"
+}
